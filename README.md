@@ -1,83 +1,134 @@
 # Fidajo
 
-Values-aware job board, recruiter email checks, and **local** resume/cover preparation with your own LLM.
+Your own job board, recruiter email checks, and **Prepare Documents** (resume + cover letter) using **your** LLM.
 
-**Hosted demo (try in the browser):** [fidajo.anthonycacia.dev](https://fidajo.anthonycacia.dev/)  
-**This repo:** run your **own** Fidajo on your machine — one app, one board. No separate “public demo” vs “private” modes for you.
-
-Nothing is ever auto-submitted to employers. Your resume and model stay on your computer.
+Try the hosted demo: [fidajo.anthonycacia.dev](https://fidajo.anthonycacia.dev/)  
+This repo is the **single-user install** you run yourself. Nothing is auto-submitted to employers.
 
 ---
 
-## Quick start
+## Quick start (about 5 minutes)
 
-You need **Python 3.11+**. For Prepare Documents, also install [Ollama](https://ollama.com) (or any OpenAI-compatible local server).
+**Need:** Python 3.11+ and [Ollama](https://ollama.com) (or any Ollama-compatible server).
 
 ```bash
 git clone https://github.com/anthonycacia/fidajo.git
 cd fidajo
 
-# 1) Seed profile + password (safe to re-run; won’t overwrite your edits)
-./scripts/bootstrap-local.sh
+./scripts/bootstrap-local.sh   # seeds profile + prints a login password
 
-# 2) Edit the seeded resume with your real experience
-#    app/profile/master_resume.yaml
-#    app/profile/preferences.yaml       # titles, pay, sources, model URL
-
-# 3) Install + run
 cd app
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/ui.py --host 127.0.0.1 --port 8765
 ```
 
-Then open **http://127.0.0.1:8765/** and sign in (password printed by bootstrap, also in `~/.config/job-hunt/secrets.env`).
+Open **http://127.0.0.1:8765/** and sign in with the password from bootstrap  
+(also saved in `~/.config/job-hunt/secrets.env`).
 
-| URL | What |
-|-----|------|
+| URL | What you get |
+|-----|----------------|
 | `/` | Your job board |
-| `/prepare` | Paste a JD → tailored resume + cover (needs LLM) |
+| `/prepare` | Paste a job description → tailored resume + cover letter |
 | `/mail.html` | Recruiter email authenticity check |
+
+Or one-liner preview after bootstrap: `./scripts/preview-local.sh` → http://127.0.0.1:8795/
 
 ---
 
-## Enable Prepare Documents (local LLM)
+## 1) Your resume (master template)
 
-```bash
-ollama pull llama3.2
-ollama serve   # if not already running
-```
+Bootstrap copies the examples into live files (it will **not** overwrite edits):
 
-`app/profile/preferences.yaml` defaults to:
+| Edit this | Purpose |
+|-----------|---------|
+| **`app/profile/master_resume.yaml`** | Your experience — the master template Prepare uses |
+| `app/profile/preferences.yaml` | Job titles, pay, sources, **and the LLM address** |
+| `app/profile/cover_letter_style.md` | Tone of cover letters |
+
+Starter templates in git (safe to leave alone):
+
+- `app/profile/master_resume.example.yaml`
+- `app/profile/preferences.example.yaml`
+- `app/profile/cover_letter_style.example.md`
+
+Put your real history in **`master_resume.yaml`**, then use `/prepare` on any job posting.
+
+---
+
+## 2) Plug in your LLM (local, remote GPU, CPU fallback)
+
+Fidajo talks to an **Ollama** server. Default is this machine:
 
 ```yaml
+# in app/profile/preferences.yaml
 model:
-  base_url: "http://127.0.0.1:11434/v1"
+  base_url: "http://127.0.0.1:11434"
   name: "llama3.2"
 ```
 
-Point `base_url` / `name` at any OpenAI-compatible local server you prefer. Fidajo does not send your resume to a cloud API unless you configure that yourself.
+### Same machine (CPU or local GPU)
+
+```bash
+ollama pull llama3.2
+ollama serve
+```
+
+Leave `base_url` as `127.0.0.1`. Ollama uses the GPU if the machine has one; otherwise it runs on CPU.
+
+### Another machine / remote GPU (just change the IP)
+
+On the **GPU box**:
+
+```bash
+# listen on the LAN (not only localhost)
+OLLAMA_HOST=0.0.0.0:11434 ollama serve
+ollama pull llama3.2
+```
+
+On your Fidajo laptop, point at that IP:
+
+```yaml
+model:
+  base_url: "http://192.168.1.50:11434"   # ← your GPU box IP
+  name: "llama3.2"
+  num_ctx: 32768
+```
+
+### Optional: GPU first, CPU fallback
+
+If the GPU box is off, Fidajo can fall back to a smaller model on this computer:
+
+```yaml
+model:
+  base_url: "http://192.168.1.50:11434"  # primary = remote GPU
+  name: "llama3.2"
+  num_ctx: 32768
+  fallback:
+    base_url: "http://127.0.0.1:11434"   # local Ollama (CPU/GPU)
+    name: "llama3.2:1b"                  # smaller model for laptop
+    num_ctx: 8192
+```
+
+Pull both models where they run (`ollama pull …` on each host).  
+You can paste `http://IP:11434` or `http://IP:11434/v1` — both work.
+
+Fidajo does **not** send your resume to a cloud API unless **you** set `base_url` to one.
 
 ---
 
-## What stays on your machine
+## Checklist
 
-| Path | Purpose |
-|------|---------|
-| `app/profile/master_resume.yaml` | Your experience |
-| `app/profile/preferences.yaml` | Search prefs + model |
-| `app/profile/cover_letter_style.md` | Letter voice |
-| `app/state/jobs.db` | Local job database |
-| `app/output/` | Tailored docs |
-| `~/.config/job-hunt/secrets.env` | UI password (+ optional API keys) |
-
-Only `*.example.*` templates are committed.
+1. `./scripts/bootstrap-local.sh`
+2. Edit `app/profile/master_resume.yaml`
+3. Start Ollama (`ollama serve`) — local, or remote + set the IP in `preferences.yaml`
+4. Run the UI and open `/prepare`
 
 ---
 
-## Optional: nightly job fetch
+## Optional: pull jobs overnight
 
-Enable sources in `preferences.yaml`, then:
+Turn on sources in `preferences.yaml`, then:
 
 ```bash
 cd app

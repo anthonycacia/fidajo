@@ -58,13 +58,18 @@ locations:
 # Private-board Values defaults: seek | avoid | ignore per dimension id in shared/values.json
 ethics: {}
 
-# --- Local model (Prepare Documents + nightly tailor) ------------------------
-# OpenAI-compatible endpoint. Ollama example (install from https://ollama.com ):
-#   ollama pull llama3.2
-# Then leave these defaults, or point at any other local OpenAI-compatible server.
+# --- Model (Prepare Documents + nightly tailor) ------------------------------
+# Ollama host (https://ollama.com). Use this machine, or paste another IP:
+#   base_url: "http://192.168.1.50:11434"   # remote GPU box
+# Optional CPU/local fallback when the primary host is down — see README.
 model:
-  base_url: "http://127.0.0.1:11434/v1"
+  base_url: "http://127.0.0.1:11434"
   name: "llama3.2"
+  # num_ctx: 32768
+  # fallback:
+  #   base_url: "http://127.0.0.1:11434"
+  #   name: "llama3.2:1b"
+  #   num_ctx: 8192
 
 # Job sources — set enabled: true on the ones you want. See app/README.md.
 sources:

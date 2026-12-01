@@ -32,7 +32,11 @@ class _Endpoint:
 
     def __init__(self, cfg: dict, label: str):
         self.label = label
-        self.base = cfg["base_url"].rstrip("/")
+        base = cfg["base_url"].rstrip("/")
+        # Accept OpenAI-style ".../v1" pastes; Ollama native API lives at the host root.
+        if base.endswith("/v1"):
+            base = base[:-3].rstrip("/")
+        self.base = base
         self.model = cfg["name"]
         self.timeout = cfg.get("request_timeout_s", 600)
         self.options = {
