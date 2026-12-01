@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" class="is-browsing">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fidajo — browse jobs</title>
+  <meta name="description" content="Values-aware job browse — tailor interests and ethics, then open listings." />
+  <link rel="stylesheet" href="/lib/theme.css" />
+  <link rel="stylesheet" href="/lib/board.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-browsing" data-view="browse">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./">Fidajo</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="browse.html" aria-current="page">Browse</a>
+      <a class="nav-link" href="mail.html">Email check</a>
+      <a class="nav-link" href="prepare.html">Prepare Documents</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="browse" id="browse">
+      <div class="app" id="board"><p class="pane-empty">Loading jobs…</p></div>
+    </section>
+  </main>
+
+  <!-- Footer: single template in notify.js (mountSiteChrome). -->
+  <div id="site-footer"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

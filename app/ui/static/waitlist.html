@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waitlist — Job hunt</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <link rel="stylesheet" href="/shared/board.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/">Job hunt</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="/">Board</a>
+      <a class="nav-link" href="/prepare">Prepare Documents</a>
+      <a class="nav-link" href="/waitlist" aria-current="page">Waitlist</a>
+      <a class="nav-link" href="/mail.html">Email check</a>
+    </nav>
+  </header>
+
+  <main class="waitlist-page">
+    <p class="waitlist-lead">
+      Local view of signup / interest lines written under <code>~/.config/job-hunt/</code>.
+      A signup that also clicked the locked BDS control is marked on that row.
+      Clicks with no email stay anonymous (visitor token and region only).
+    </p>
+    <p class="waitlist-toolbar">
+      <label class="waitlist-toggle">
+        <input type="checkbox" id="showSim" /> Show sim entries
+      </label>
+      <button type="button" class="btn ghost" id="refreshBtn">Refresh</button>
+    </p>
+    <div id="waitlistRoot" class="waitlist-root">
+      <p class="pane-empty">Loading…</p>
+    </div>
+  </main>
+
+  <script type="module" src="/static/waitlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Optional: run Fidajo with Docker (single-user local).
+services:
+  fidajo:
+    build: .
+    environment:
+      JOBHUNT_PUBLIC_ONLY: "0"
+      JOBHUNT_SOURCE_URL: ${JOBHUNT_SOURCE_URL:-https://github.com/anthonycacia/fidajo}
+      JOBHUNT_COPYRIGHT: ${JOBHUNT_COPYRIGHT:-© 2026 Fidajo. All rights reserved.}
+    volumes:
+      - ./app/profile:/app/profile
+      - ./app/state:/app/state
+      - ./app/output:/app/output
+      - fidajo_config:/data/.config/job-hunt
+    ports:
+      - "127.0.0.1:8765:8765"
+    restart: unless-stopped
+
+volumes:
+  fidajo_config:

@@ -1,0 +1,31 @@
+# Example master resume — fictional person for local setup / tests.
+# Copy to master_resume.yaml and edit. Never commit the real file.
+
+name: Samira Okonkwo
+email: samira.okonkwo.example@example.com
+phone: "+1-555-0100"
+city: "Boston, MA"
+summary: >
+  Operations coordinator who keeps intake, owners, and next steps visible.
+
+skills:
+  - names: [Project coordination, Written communication, Stakeholder updates]
+  - names: [Research & synthesis, Meeting facilitation, Spreadsheet hygiene]
+
+experience:
+  - id: example_ops_2023
+    company: Neighborhood Hub
+    title: Operations Coordinator
+    start: "2023"
+    end: present
+    bullets:
+      - id: example_ops_b1
+        text: Stabilized intake so work stopped bouncing between teams.
+      - id: example_ops_b2
+        text: Wrote runbooks that cut onboarding time for new volunteers.
+
+projects:
+  - id: proj_example
+    name: Community intake tracker
+    bullets:
+      - Built a shared tracker so residents and staff could see next steps.

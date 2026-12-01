@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="mail-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fidajo — recruiter email check</title>
+  <meta name="description" content="Paste a recruiter email — plain-language scam and authenticity check. Message stays in your browser." />
+  <link rel="stylesheet" href="/lib/theme.css" />
+  <link rel="stylesheet" href="/lib/board.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mail.css" />
+</head>
+<body class="mail-page">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./">Fidajo</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="browse.html">Browse</a>
+      <a class="nav-link" href="mail.html" aria-current="page">Email check</a>
+      <a class="nav-link" href="prepare.html">Prepare Documents</a>
+    </nav>
+  </header>
+
+  <main class="mail-solo">
+    <p class="mail-lead">
+      Paste or upload a recruiter email—ideally with full headers. Checks run in your browser; message text never leaves your device. Only extracted domains and IPs are sent for DNS/age lookups.
+    </p>
+    <p class="mail-privacy">Message text is not saved. A bounded risk summary stays in this browser. These are warning signs, not proof.</p>
+
+    <details class="mail-guide">
+      <summary>Learn more</summary>
+      <div class="mail-guide-body">
+        <p>
+          Checks are informed by <strong>NIST SP 800-177</strong> (Trustworthy Email)—reading reported SPF/DKIM/DMARC results and whether a domain publishes normal mail records—and by <strong>OWASP</strong>-style phishing guidance: urgent payment or credential lures, lookalike domains, shortener/IP links, and hidden characters. Pasted authentication results are not cryptographically re-verified. This is guidance-informed hygiene, not certification or an enterprise mail gateway.
+        </p>
+        <p><strong>What this is not</strong></p>
+        <ul>
+          <li>Not a guarantee something is safe or a scam—signals can be wrong.</li>
+          <li>Does not open links or download attachments.</li>
+          <li>When unsure, contact the employer through a channel you already trust.</li>
+        </ul>
+        <p><strong>How Fidajo reads a message</strong></p>
+        <div class="mail-anno" aria-label="Annotated example — made-up recruiter note">
+          <p>Hi there[1],</p>
+          <p>You have been selected. Send a wire transfer for the $45 processing fee[2] in the next 2 hours[3] via http://vsoft-careers.example/pay[4]</p>
+          <p>— HR Team, VSoft</p>
+        </div>
+        <ol>
+          <li>Generic greeting — mass mail often skips your name.</li>
+          <li>Fee / payment ask before a real offer.</li>
+          <li>Urgency meant to stop you from checking.</li>
+          <li>Odd link shape — not the company’s real site.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- Centered compose -->
+    <section class="mail-pane mail-pane-input" id="inputStage" aria-label="Paste email">
+      <header class="mail-pane-head">
+        <h2>Paste email</h2>
+        <div class="mail-pane-actions">
+          <label class="btn ghost mail-upload">Upload<input id="file" type="file" accept=".eml,message/rfc822,text/plain" hidden /></label>
+          <button type="button" class="btn primary" id="scanBtn">Check email</button>
+          <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+        </div>
+      </header>
+      <div class="mail-examples" id="mailExamples">
+        <span class="mail-examples-label">Try an example:</span>
+        <button type="button" class="btn ghost" data-sample="fee">Fee before offer</button>
+        <button type="button" class="btn ghost" data-sample="lookalike">Lookalike domain</button>
+        <button type="button" class="btn ghost" data-sample="clean">Ordinary recruiter</button>
+      </div>
+      <textarea id="paste" spellcheck="false" placeholder="Paste headers, body, or a full email here…"></textarea>
+      <details class="mail-advanced">
+        <summary>Optional: expected company</summary>
+        <input id="company" type="text" placeholder="e.g. VSoft Consulting" autocomplete="organization" />
+      </details>
+    </section>
+
+    <!-- After analysis: equal-height findings | email; panels scroll internally -->
+    <section class="mail-results-stage" id="resultsStage" hidden>
+      <div class="mail-results-toolbar">
+        <button type="button" class="btn ghost" id="backToInput">← Edit pasted email</button>
+        <button type="button" class="btn primary" id="seeAnalysis" hidden>See analysis</button>
+      </div>
+      <div class="mail-results-grid">
+        <section class="mail-pane mail-pane-findings" id="findings" aria-live="polite" aria-label="What we found">
+          <header class="mail-pane-head">
+            <h2>What we found</h2>
+          </header>
+          <!-- One scroll region: findings + optional next step stay together -->
+          <div class="mail-pane-scroll">
+            <div id="findingsBody"></div>
+            <div id="nextSteps" class="mail-next" hidden></div>
+          </div>
+        </section>
+
+        <section class="mail-pane mail-pane-view" aria-label="Your pasted email">
+          <header class="mail-pane-head">
+            <h2>Your email</h2>
+            <span class="fine" id="viewHint">Tap a finding to highlight</span>
+          </header>
+          <div id="mailView" class="mail-view-body mail-pane-scroll">
+            <p class="fine">Your pasted email will appear here.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: single template in notify.js (mountSiteChrome). -->
+  <div id="site-footer"></div>
+  <script type="module" src="mail.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="is-landing">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fidajo — values-aware jobs</title>
+  <meta name="description" content="Browse jobs by values and fit, or paste a recruiter email for automatic authenticity checks. Browse and email-check without uploading a resume." />
+  <link rel="stylesheet" href="/lib/theme.css" />
+  <link rel="stylesheet" href="/lib/board.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Warm the catalog while the visitor reads the hero — Browse then mounts faster. -->
+  <link rel="prefetch" href="/api/public/jobs" as="fetch" crossorigin="use-credentials" />
+  <link rel="prefetch" href="/lib/board.js" as="script" />
+  <link rel="prefetch" href="/lib/values.json" as="fetch" crossorigin="anonymous" />
+</head>
+<body class="is-landing">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./" id="brandHome">Fidajo</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="browse.html" id="navBrowse">Browse</a>
+      <a class="nav-link" href="mail.html">Email check</a>
+      <a class="nav-link" href="prepare.html">Prepare Documents</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="landing-stack">
+      <section class="hero" id="mail-intro">
+        <h1 class="hero-brand">Fidajo</h1>
+        <p class="hero-tagline">Find <em>work</em> you <em>trust</em>. On terms that matter.</p>
+        <p class="hero-lead">Values-aware job list rankings and a one-paste, cybersecurity focused, email checker.</p>
+        <div class="hero-actions">
+          <a class="btn primary" id="browseBtn" href="browse.html">Browse jobs</a>
+          <a class="btn ghost" href="mail.html">Check an email</a>
+        </div>
+      </section>
+
+      <!-- Peer capabilities — not a numbered flow; copy matches live product behavior -->
+      <section class="capabilities" aria-label="What you can do">
+        <article class="cap">
+          <h2>Tailor</h2>
+          <p>Pick interests, experience, pay level and location—the board re-ranks fitment instantly.</p>
+        </article>
+        <article class="cap">
+          <h2>Values Fitment</h2>
+          <p>Prefer or avoid employer types (fossil fuels, arms, privacy, BDS, and more).</p>
+        </article>
+        <article class="cap">
+          <h2>Email Check</h2>
+          <p>Paste a message or headers for scam wording, hidden characters, and mail-auth signals—body stays local; only domains/IPs are looked up.</p>
+        </article>
+        <article class="cap">
+          <h2>Saturation Map</h2>
+          <p>See where openings and seeker pressure cluster by role and employer.</p>
+        </article>
+        <article class="cap">
+          <h2>Community Trust</h2>
+          <p>Flag broken, expired, or scam listings; shared reports can demote or drop bad postings for everyone.</p>
+        </article>
+        <article class="cap">
+          <h2>Explainable Fitment</h2>
+          <p>See why a listing ranks the way it does—interest, location, pay, trust, and values.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer: single template in notify.js (mountSiteChrome). -->
+  <div id="site-footer"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

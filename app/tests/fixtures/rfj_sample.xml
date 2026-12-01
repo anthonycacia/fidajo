@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Remote First Jobs sample</title>
+    <item>
+      <title>Security Engineer at PermitFlow</title>
+      <link>https://remotefirstjobs.com/companies/permitflow/jobs/security-engineer-123</link>
+      <description>&lt;p&gt;Own application security. Salary $140k-$170k.&lt;/p&gt;</description>
+      <guid>security-engineer-123</guid>
+      <pubDate>Sun, 18 Oct 2026 19:30:27 +0000</pubDate>
+    </item>
+    <item>
+      <title>DevOps Engineer at Medely</title>
+      <link>https://remotefirstjobs.com/companies/medely/jobs/devops-engineer-456</link>
+      <description>&lt;p&gt;Kubernetes and CI/CD.&lt;/p&gt;</description>
+      <guid>devops-engineer-456</guid>
+      <pubDate>Sat, 17 Oct 2026 10:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

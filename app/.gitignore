@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime / personal data (regenerated or private)
+state/
+output/
+logs/
+*.db
+*.db-wal
+*.db-shm
+.state/*.lock
+
+# Owner profile / resume facts — keep local; commit *.example.yaml for demo/CI
+profile/master_resume.yaml
+profile/career_context.md
+profile/preferences.yaml
+profile/cover_letter_style.md
+!profile/*.example.yaml
+!profile/*.example.md
+
+# Secrets — never commit
+.env
+.env.*
+secrets.env
+**/secrets.env
+.config/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+.cursor/
+
+# Local scratch
+*.partial/
+/tmp/

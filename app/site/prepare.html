@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="prepare-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fidajo — prepare documents</title>
+  <meta name="description" content="Fidajo picks bullets from a master resume template and adapts them to a job description." />
+  <link rel="stylesheet" href="/lib/theme.css" />
+  <link rel="stylesheet" href="/lib/board.css" />
+  <link rel="stylesheet" href="/lib/prepare.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="prepare-page" data-prepare="demo">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./">Fidajo</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="browse.html">Browse</a>
+      <a class="nav-link" href="mail.html">Email check</a>
+      <a class="nav-link" href="prepare.html" aria-current="page">Prepare</a>
+    </nav>
+  </header>
+
+  <main class="prepare-solo">
+    <p class="prepare-lead">
+      Fidajo starts from a <strong>master resume template</strong>, then chooses the bullets that fit the job
+      and writes a tailored resume + cover letter. Sample documents only — personal uploads stay private to your own install.
+    </p>
+    <p class="prepare-disabled-banner" role="status">
+      Fidajo — fictional master template only. The full release adapts <em>your</em> master resume privately.
+    </p>
+
+    <section class="prepare-pane prepare-pane-input" id="inputStage" aria-label="Job and master resume">
+      <header class="prepare-pane-head">
+        <div class="prepare-pane-head-row">
+          <h2>Prepare documents</h2>
+          <div class="prepare-pane-actions">
+            <button type="button" class="btn ghost" id="demoLoadBtn">Load sample job</button>
+            <button type="submit" form="prepareForm" class="btn primary" id="runBtn">Adapt for this job</button>
+            <button type="button" class="btn ghost" id="clearBtn">Clear job</button>
+          </div>
+        </div>
+        <div class="prepare-formats prepare-formats-in-head" role="group" aria-label="Output file extensions">
+          <span class="prepare-upload-label">Generate:</span>
+          <label class="prepare-format-opt"><input type="checkbox" name="formats" value="docx" checked form="prepareForm" /> .docx</label>
+          <label class="prepare-format-opt"><input type="checkbox" name="formats" value="pdf" checked form="prepareForm" /> .pdf</label>
+          <label class="prepare-format-opt"><input type="checkbox" name="formats" value="md" form="prepareForm" /> .md</label>
+        </div>
+      </header>
+      <form id="prepareForm">
+        <div class="prepare-master-row" aria-label="Master resume template">
+          <span class="prepare-upload-chip">Master template</span>
+          <span id="resumeName" class="prepare-upload-status is-ready">
+            <strong>Samira Okonkwo</strong> — sample master resume (sample — always loaded here)
+          </span>
+        </div>
+        <div class="prepare-fields">
+          <label>Title
+            <input id="title" name="title" type="text" readonly tabindex="-1" />
+          </label>
+          <label>Company
+            <input id="company" name="company" type="text" readonly tabindex="-1" />
+          </label>
+          <label>Location
+            <input id="location" name="location" type="text" readonly tabindex="-1" />
+          </label>
+        </div>
+        <label class="sr-only" for="jd">Job description</label>
+        <textarea id="jd" class="prepare-jd" readonly tabindex="-1" placeholder="Click Load sample job to fill a posting, then Adapt for this job…"></textarea>
+        <div class="prepare-upload-row" aria-live="polite">
+          <span class="prepare-upload-label">Job:</span>
+          <span id="jobStatus" class="prepare-upload-status is-empty">No sample job loaded yet — use <strong>Load sample job</strong>.</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultsStage" hidden aria-label="Prepared sample documents">
+      <div class="prepare-toolbar">
+        <div class="prepare-toolbar-left">
+          <button type="button" class="btn ghost" id="backToInput">← Edit inputs</button>
+        </div>
+        <div class="prepare-downloads" id="downloads"></div>
+      </div>
+      <div class="prepare-progress" aria-live="polite">
+        <div class="prepare-progress-track"><span id="prepBar"></span></div>
+        <div class="prepare-progress-meta">
+          <p class="prepare-status" id="status">Starting…</p>
+          <strong id="prepPct">0%</strong>
+        </div>
+        <p class="prepare-meta" id="meta"></p>
+      </div>
+      <div class="prepare-results-grid">
+        <section class="prepare-pane" aria-label="Selection from master">
+          <header class="prepare-pane-head">
+            <div class="prepare-pane-head-row"><h2>Picked from master</h2></div>
+          </header>
+          <div class="prepare-pane-scroll">
+            <p class="fine" id="uploadHint">Watch which master bullets are kept for this job — the rest stay in the template unused.</p>
+            <ul class="prepare-pick-list" id="pickList" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="prepare-pane">
+          <header class="prepare-pane-head prepare-preview-head">
+            <div class="prepare-pane-head-row">
+              <div class="prepare-tabs" role="tablist" aria-label="Document preview">
+                <button type="button" class="prepare-tab is-active" role="tab" aria-selected="true" data-tab="resume" id="tabResume">Adapted resume</button>
+                <button type="button" class="prepare-tab" role="tab" aria-selected="false" data-tab="cover" id="tabCover">Cover letter</button>
+              </div>
+              <span class="fine">Read-only</span>
+            </div>
+          </header>
+          <div class="prepare-pane-scroll">
+            <pre class="prepare-live-pre" id="livePreview" aria-live="polite">Waiting…</pre>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="prepare-boot.js"></script>
+</body>
+</html>

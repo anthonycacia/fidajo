@@ -1,0 +1,116 @@
+# =============================================================================
+# Fidajo preferences — starter template (no field / industry baked in)
+# =============================================================================
+# On first run the app copies this file to preferences.yaml (gitignored) if that
+# file is missing. Edit preferences.yaml for your search; leave this example as-is
+# so upgrades stay easy. Public demo containers use these defaults in memory when
+# the image can't write a private file.
+#
+# title_targets: job titles you want. Group names become output folders / UI roles.
+#   Each key is a case-insensitive substring the posting title must contain.
+#   The number is a base match weight (higher = stronger preference).
+#   Start broad; tighten once you see what the pipeline pulls in.
+# =============================================================================
+
+title_targets:
+  # Example only — replace with roles you actually want. Empty {} skips every job
+  # until you add at least one target (useful while you set up resume + sources).
+  General:
+    coordinator: 8
+    specialist: 8
+    associate: 6
+    manager: 5
+    analyst: 5
+
+# Substrings in the title → skip (e.g. "intern", "unpaid")
+title_exclude: []
+
+# Substrings in company + title + posting text → skip
+jd_exclude: []
+
+companies_exclude: []
+# companies_boost: { "some org": 5 }
+
+max_years_required: 20
+
+# Bonus keywords in the posting (mission / cause). Empty = no mission boost.
+mission_keywords: {}
+mission_cap: 0
+
+public_sector_company_markers: []
+public_sector_jd_markers: []
+public_sector_bonus: 0
+
+salary:
+  # Annual target in your usual currency (board "min pay" seed). 0 = no floor.
+  target: 0
+  hard_floor: 0
+
+locations:
+  # Cities / regions that count as "home" (substring match)
+  home_area: []
+  remote_ok_regions: [us, usa, united states, "united states of america"]
+  home_bonus: 0
+  remote_bonus: 0
+  relocate_min_salary: 999999
+  relocate_min_rule_score: 999
+
+# Private-board Values defaults: seek | avoid | ignore per dimension id in shared/values.json
+ethics: {}
+
+# --- Local model (Prepare Documents + nightly tailor) ------------------------
+# OpenAI-compatible endpoint. Ollama example (install from https://ollama.com ):
+#   ollama pull llama3.2
+# Then leave these defaults, or point at any other local OpenAI-compatible server.
+model:
+  base_url: "http://127.0.0.1:11434/v1"
+  name: "llama3.2"
+
+# Job sources — set enabled: true on the ones you want. See app/README.md.
+sources:
+  # --- Public RSS boards (no API key) ---
+  weworkremotely:
+    enabled: false
+    # Category slugs or full .rss URLs (https://weworkremotely.com/remote-job-rss-feed)
+    categories:
+      - remote-programming-jobs
+      - remote-devops-sysadmin-jobs
+  remotefirstjobs:
+    enabled: false
+    # Skill/category slugs (https://remotefirstjobs.com/rss)
+    feeds:
+      - software-development
+      - devops
+      - cybersecurity
+  # --- Public JSON APIs (no API key) ---
+  remotive:
+    enabled: false
+    categories: [software-dev]
+  remoteok:
+    enabled: false
+  jobicy:
+    enabled: false
+    tags: [software-dev]
+    count: 50
+  himalayas:
+    enabled: false
+    queries: [engineer, devops]
+  themuse:
+    enabled: false
+    categories: [Software Engineering, Data Science]
+    pages: 2
+    max_age_days: 30
+  # boards:
+  #   enabled: false
+  #   greenhouse: { acme: "Acme Inc" }
+  #   lever: {}
+  #   ashby: {}
+  # usajobs: { enabled: false }  # needs USAJOBS_API_KEY + USAJOBS_EMAIL in secrets.env
+
+# --- Retention (private pipeline) --------------------------------------------
+# Queued / needs_jd rows older than this become skipped (still in DB until prune).
+queue_max_age_days: 14
+# Hard-delete rows older than this, except applied/interested marks. Stops jobs.db growth.
+job_retention_days: 45
+# Cap LLM-tailor work per nightly run.
+max_jobs_per_night: 10

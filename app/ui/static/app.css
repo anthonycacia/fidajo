@@ -1,0 +1,56 @@
+/* Private-only: wider side panel and the toast. Cards/downloads live in /shared/board.css. */
+:root { --side-w: 420px; }
+
+/* Keep Board / Prepare / Email check visible next to the brand. */
+.top-nav {
+  display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap;
+  margin-left: 0.5rem; flex: 0 1 auto;
+}
+.nav-link {
+  appearance: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 0.88rem; font-weight: 600;
+  padding: 0.35rem 0.65rem; border-radius: 999px; text-decoration: none;
+  background: transparent; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--ink); background: rgba(7, 17, 26, 0.05); }
+.nav-link[aria-current="page"] { color: var(--ink); background: rgba(18, 165, 148, 0.12); }
+.tagline { margin-left: auto; }
+
+.toast {
+  position: fixed; right: 16px; bottom: 16px; background: var(--ink); color: #fff; padding: 8px 12px;
+  border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50;
+}
+.toast.show { opacity: 1; }
+
+/* Private Waitlist (signup inbox) */
+.waitlist-page {
+  max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem;
+}
+.waitlist-lead { color: var(--ink-soft); margin: 0 0 1rem; line-height: 1.45; }
+.waitlist-toolbar {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 1.25rem;
+}
+.waitlist-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+.waitlist-root { display: grid; gap: 1.25rem; }
+.waitlist-card {
+  border: 1px solid rgba(7, 17, 26, 0.1); border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55); padding: 0.85rem 1rem 1rem;
+}
+.waitlist-card-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+.waitlist-card-head h2 { margin: 0; font-size: 1.05rem; }
+.waitlist-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+.waitlist-row {
+  padding: 0.55rem 0.65rem; border-radius: 8px; background: rgba(7, 17, 26, 0.03);
+}
+.waitlist-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: baseline; }
+.waitlist-note { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+.waitlist-sub { margin: 1rem 0 0.4rem; font-size: 0.85rem; font-weight: 650; }
+.waitlist-bds { margin: 0.35rem 0 0; font-size: 0.85rem; color: #6b3a12; }
+.waitlist-sim {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: #8a5a00; background: rgba(255, 193, 7, 0.25); padding: 0.1rem 0.35rem; border-radius: 4px;
+}

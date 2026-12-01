@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="prepare-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prepare documents — Fidajo</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <link rel="stylesheet" href="/shared/board.css" />
+  <link rel="stylesheet" href="/shared/prepare.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="prepare-page">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/">Fidajo</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-link" href="/">Board</a>
+      <a class="nav-link" href="/prepare" aria-current="page">Prepare Documents</a>
+      <a class="nav-link" href="/mail.html">Email check</a>
+    </nav>
+  </header>
+
+  <main class="prepare-solo">
+    <p class="prepare-lead">
+      Paste any job description—even one Fidajo has not indexed. Your local model adapts your
+      master resume and cover letter. Nothing is sent to the public site.
+    </p>
+    <p class="prepare-note">Uses your private profile + local model server. Downloads stay on this machine.</p>
+
+    <form class="prepare-card" id="prepareForm">
+      <div class="prepare-fields">
+        <label>Title (optional)
+          <input id="title" name="title" type="text" autocomplete="off" placeholder="e.g. Solutions Engineer" />
+        </label>
+        <label>Company (optional)
+          <input id="company" name="company" type="text" autocomplete="organization" placeholder="e.g. Acme Robotics" />
+        </label>
+        <label>Location (optional)
+          <input id="location" name="location" type="text" autocomplete="off" placeholder="e.g. Remote (US)" />
+        </label>
+      </div>
+      <label class="sr-only" for="jd">Job description</label>
+      <textarea id="jd" class="prepare-jd" required placeholder="Paste the full job description here…"></textarea>
+      <div class="prepare-actions">
+        <button type="submit" class="btn primary" id="runBtn">Prepare resume &amp; cover</button>
+        <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+      </div>
+      <p class="prepare-status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="prepare-results" id="results" hidden aria-label="Prepared documents">
+      <p class="prepare-meta" id="meta"></p>
+      <div class="prepare-downloads" id="downloads"></div>
+      <div id="docs"></div>
+    </section>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <p class="foot-copy">Private prepare — documents written under output/adhoc/</p>
+  </footer>
+
+  <script type="module" src="/static/prepare.js"></script>
+</body>
+</html>
