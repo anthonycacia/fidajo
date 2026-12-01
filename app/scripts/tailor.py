@@ -347,8 +347,9 @@ def clean_letter(text: str) -> str:
         lines.pop(0)
         while lines and not lines[0]:
             lines.pop(0)
+    # Strip closing salutations only — never bake a personal name into this pattern.
     while lines and (not lines[-1] or re.match(
-            r"^(sincerely|best|regards|thank you|warm regards|respectfully|anthony)",
+            r"^(sincerely|best|regards|thank you|warm regards|respectfully)\b",
             lines[-1].lower())):
         lines.pop()
     paras, buf = [], []

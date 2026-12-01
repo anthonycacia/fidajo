@@ -100,10 +100,10 @@ def work_mode(location: str, jd: str) -> str:
 
 
 def where(location: str, classify) -> str:
-    """Boston area | Remote | Elsewhere | Unknown, noting multi-location postings."""
+    """Home area | Remote | Elsewhere | Unknown, noting multi-location postings."""
     parts = [p.strip() for p in _MULTI_SPLIT.split(location or "") if p.strip()]
     kinds = [classify(p) for p in parts] or ["unknown"]
-    label = {"home": "Boston area", "remote": "Remote", "remote_foreign": "Remote (non-US)",
+    label = {"home": "Home area", "remote": "Remote", "remote_foreign": "Remote (non-US)",
              "elsewhere": "Elsewhere", "unknown": "Unknown"}
     best = next((k for k in ("home", "remote", "elsewhere", "remote_foreign", "unknown") if k in kinds), "unknown")
     return label[best] + (f" (+{len(parts) - 1} more)" if len(parts) > 1 else "")

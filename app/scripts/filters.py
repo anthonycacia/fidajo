@@ -115,5 +115,5 @@ class RuleFilter:
         elif where == "elsewhere":
             starting = lo or hi
             if not ((starting and starting >= loc["relocate_min_salary"]) or score >= loc["relocate_min_rule_score"]):
-                return score, "filter: outside Boston area without $100k+ or exceptional fit"
+                return score, "filter: outside home area without relocate salary/score threshold"
         return round(score, 1), None

@@ -16,7 +16,7 @@ const $ = (sel) => document.querySelector(sel);
 const rows = new Map(); // job id (string) -> raw API row, including private fields
 const REPORTED_KEY = "jobhunt_reported_v1";
 const num = (v) => (v == null ? "–" : Math.round(v));
-const AREAS = ["Boston area", "Remote", "Elsewhere", "Remote (non-US)", "Unknown"];
+const AREAS = ["Home area", "Remote", "Elsewhere", "Remote (non-US)", "Unknown"];
 let csrfToken = "";
 
 /** Stand-in for the rare posting the public catalog skips, so the board can assume a complete job. */
